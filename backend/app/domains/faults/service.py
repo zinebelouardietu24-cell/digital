@@ -1,11 +1,12 @@
 import logging
+import os
 import threading
 from collections import deque
 from typing import Any, Deque, Dict, List, Optional
 
 import pandas as pd
 
-from app.domains.faults import rules, scenarios
+from app.domains.faults import ml_detector, rules, scenarios
 from app.providers.csv_provider import CSVDataProvider
 
 logger = logging.getLogger(__name__)
@@ -29,6 +30,9 @@ class FaultService:
         self._active: set = set()
         self._last_index: Optional[int] = None
         self._events: Deque[Dict[str, Any]] = deque(maxlen=max_events)
+        # Moteur de détection : "ml" (Random Forest) ou "rules" (règles).
+        # Par défaut "ml" ; repli automatique sur les règles si le modèle manque.
+        self._engine = os.getenv("FAULT_ENGINE", "ml").lower()
 
     # ------------------------------------------------------------ injection
     def inject(self, scenario_id: str, sim_time: str = "") -> Dict[str, Any]:
@@ -78,7 +82,11 @@ class FaultService:
             if self._last_index is not None and index < self._last_index:
                 self._active = set()
             values = self._values_at(index)
-            faults = rules.diagnose(values, self._active)
+            faults = None
+            if self._engine == "ml":
+                faults = ml_detector.diagnose(values, self._active)   # None si modèle indisponible
+            if faults is None:
+                faults = rules.diagnose(values, self._active)
             current = {f["id"] for f in faults}
             for f in faults:
                 if f["id"] not in self._active:

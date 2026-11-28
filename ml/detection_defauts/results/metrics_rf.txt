@@ -1,0 +1,42 @@
+Random Forest - detection des defauts
+=====================================
+
+Exemples            : 6000 (600 par classe)
+Classes             : 10 (NORMAL + 9 defauts)
+Accuracy (test)     : 99.94 %
+F1 macro (test)     : 99.94 %
+F1 macro (val. crois.) : 99.95 % (+/- 0.04)
+
+Rapport detaille :
+              precision    recall  f1-score   support
+
+    BM_SURCH      1.000     1.000     1.000       180
+     BM_TEMP      1.000     1.000     1.000       180
+      BM_VIB      1.000     1.000     1.000       180
+    CY_ARRET      0.994     1.000     0.997       180
+   CY_BOUCHE      1.000     1.000     1.000       180
+      NORMAL      1.000     0.994     0.997       180
+     PB_HAUT      1.000     1.000     1.000       180
+      SP_CAV      1.000     1.000     1.000       180
+     SP_TEMP      1.000     1.000     1.000       180
+      SP_VIB      1.000     1.000     1.000       180
+
+    accuracy                          0.999      1800
+   macro avg      0.999     0.999     0.999      1800
+weighted avg      0.999     0.999     0.999      1800
+
+
+Importance des variables :
+  PB001_Level_pct                   13.6 %
+  BM001_Vibration_mms               11.0 %
+  SP001_Vibration_mms               10.9 %
+  SP001_Bearing_Temp_C              10.9 %
+  BM001_Bearing_DE_Temp_C           10.7 %
+  CY001_Cyclones_Online             10.4 %
+  CY001_Vortex_DP_kPa                6.2 %
+  BM001_Power_Draw_kW                6.0 %
+  BM001_Motor_Current_A              5.6 %
+  CY001_Inlet_Pressure_kPa           5.3 %
+  SP001_Motor_Current_A              4.8 %
+  SP001_Discharge_Pressure_kPa       4.3 %
+  CY001_Apex_Wear_Index_pct          0.3 %

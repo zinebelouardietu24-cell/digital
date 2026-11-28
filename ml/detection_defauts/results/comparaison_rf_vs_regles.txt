@@ -1,0 +1,14 @@
+Comparaison Règles vs Random Forest sur données bruitées
+========================================================
+
+Bruit ajouté : 2.2 x l'écart-type naturel de chaque mesure.
+Jeu de test  : 1800 exemples (10 classes).
+
+Approche                  Exactitude    F1 (macro)
+Règles (seuils fixes)          77.0%         73.6%
+Random Forest (IA)             95.8%         95.8%
+Gain du ML                    +18.8%        +22.2%
+
+Interprétation : avec du bruit de capteur réaliste, les règles à seuils
+fixes se trompent (fausses alarmes / défauts manqués) tandis que la forêt
+aléatoire, qui combine toutes les mesures, reste nettement plus fiable.
